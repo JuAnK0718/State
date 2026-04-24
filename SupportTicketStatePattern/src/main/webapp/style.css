@@ -1,0 +1,303 @@
+/* ============================================================
+   Support Ticket Management System — Stylesheet
+   ============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f2f5;
+    color: #212121;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px; /* space for notification bar */
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+header {
+    background: #0d47a1;
+    color: #ffffff;
+    padding: 1.25rem 2rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ── Main Layout ──────────────────────────────────────────── */
+main {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 1.75rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0d47a1;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e3e8f0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e3e8f0;
+}
+
+.section-header h2 {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #424242;
+}
+
+.required {
+    color: #e53935;
+}
+
+input[type="text"],
+textarea,
+select {
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 5px;
+    font-size: 0.93rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    resize: vertical;
+    background: #fafafa;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #0d47a1;
+    background: #fff;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 1rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.btn:hover  { opacity: 0.85; }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary   { background: #0d47a1; color: #fff; }
+.btn-secondary { background: #e8eaf0; color: #333; }
+.btn-assign    { background: #1565c0; color: #fff; }
+.btn-hold      { background: #ef6c00; color: #fff; }
+.btn-resume    { background: #2e7d32; color: #fff; }
+.btn-resolve   { background: #00695c; color: #fff; }
+.btn-close     { background: #37474f; color: #fff; }
+.btn-cancel    { background: #c62828; color: #fff; }
+
+/* ── Ticket Grid ──────────────────────────────────────────── */
+#ticket-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+/* ── Ticket Card ──────────────────────────────────────────── */
+.ticket-card {
+    background: #fff;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    transition: box-shadow 0.2s;
+}
+
+.ticket-card:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.ticket-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ticket-id {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #757575;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.ticket-title {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #1a237e;
+    line-height: 1.3;
+}
+
+.ticket-field {
+    font-size: 0.82rem;
+    color: #424242;
+    line-height: 1.4;
+}
+
+.ticket-field span {
+    font-weight: 600;
+    color: #212121;
+}
+
+.ticket-field.muted {
+    color: #9e9e9e;
+    font-style: italic;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+/* Priority badges */
+.badge-priority-LOW      { background: #4caf50; }
+.badge-priority-MEDIUM   { background: #ff9800; }
+.badge-priority-HIGH     { background: #f44336; }
+.badge-priority-CRITICAL { background: #9c27b0; }
+
+/* State badges */
+.badge-state-OPEN        { background: #ff9800; }
+.badge-state-IN_PROGRESS { background: #2196f3; }
+.badge-state-ON_HOLD     { background: #9c27b0; }
+.badge-state-RESOLVED    { background: #4caf50; }
+.badge-state-CLOSED      { background: #757575; }
+
+/* ── Action Buttons Row ───────────────────────────────────── */
+.ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.ticket-closed-label {
+    font-size: 0.82rem;
+    color: #9e9e9e;
+    font-style: italic;
+    padding-top: 0.5rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* ── Notification Bar ─────────────────────────────────────── */
+.notification-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1a237e;
+    color: #fff;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: background 0.3s;
+}
+
+.notification-bar.error {
+    background: #b71c1c;
+}
+
+.notification-label {
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0.85;
+}
+
+#notification-text {
+    flex: 1;
+}
+
+/* ── Utility ──────────────────────────────────────────────── */
+.hidden {
+    display: none !important;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #9e9e9e;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+    grid-column: 1 / -1;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.1rem; }
+    #ticket-list { grid-template-columns: 1fr; }
+    .ticket-card-header { flex-direction: column; }
+}

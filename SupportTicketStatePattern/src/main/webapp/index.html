@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión de Tickets — Soporte Técnico</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <header>
+        <h1>Sistema de Gestión de Tickets — Soporte Técnico</h1>
+    </header>
+
+    <main>
+
+        <!-- ── Create Ticket ──────────────────────────────────────────────── -->
+        <section class="card" id="section-create">
+            <h2>Crear Nuevo Ticket</h2>
+            <form id="form-create" novalidate>
+
+                <div class="form-group">
+                    <label for="input-title">Título del Ticket <span class="required">*</span></label>
+                    <input type="text" id="input-title" placeholder="Ingrese el título del ticket" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="input-description">Descripción del Problema <span class="required">*</span></label>
+                    <textarea id="input-description" rows="3"
+                              placeholder="Describa el problema en detalle" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-reported-by">Reportado por <span class="required">*</span></label>
+                    <input type="text" id="input-reported-by"
+                           placeholder="Nombre del usuario que reporta" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="select-priority">Prioridad</label>
+                    <select id="select-priority">
+                        <option value="LOW">Baja (LOW)</option>
+                        <option value="MEDIUM" selected>Media (MEDIUM)</option>
+                        <option value="HIGH">Alta (HIGH)</option>
+                        <option value="CRITICAL">Crítica (CRITICAL)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Crear Ticket</button>
+            </form>
+        </section>
+
+        <!-- ── Active Tickets ─────────────────────────────────────────────── -->
+        <section class="card" id="section-tickets">
+            <div class="section-header">
+                <h2>Tickets Activos</h2>
+                <button class="btn btn-secondary" id="btn-refresh"
+                        type="button">Actualizar</button>
+            </div>
+            <div id="ticket-list">
+                <p class="empty-msg">Cargando tickets...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Notification Bar ───────────────────────────────────────────────── -->
+    <div id="notification-bar" class="notification-bar hidden">
+        <span class="notification-label">Mensaje del sistema:</span>
+        <span id="notification-text"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
